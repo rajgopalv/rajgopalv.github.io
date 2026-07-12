@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Nav from '../../components/Nav.astro'
+import Particles from '../../components/Particles.astro'
+import Footer from '../../components/Footer.astro'
+import BlogCard from '../../components/BlogCard.astro'
+import { getCollection } from 'astro:content'
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+
+const tags = [...new Set(posts.flatMap(p => p.data.tags))]
+---
+
+<BaseLayout title="Blog | Rajgopal Vaithiyanathan" description="Thoughts on AI, software engineering, and building the future.">
+  <Nav />
+  <Particles />
+
+  <section class="blog-page">
+    <div class="container">
+      <div class="blog-header">
+        <h1 class="blog-title">Blog</h1>
+        <p class="blog-subtitle">Thoughts on AI, code, and building the future.</p>
+      </div>
+
+      {tags.length > 0 && (
+        <div class="blog-tags">
+          {tags.map(tag => (
+            <span class="blog-tag">{tag}</span>
+          ))}
+        </div>
+      )}
+
+      <div class="blog-grid">
+        {posts.map((post, i) => <BlogCard post={post} index={i} />)}
+      </div>
+
+      {posts.length === 0 && (
+        <div class="empty-state">
+          <p>Nothing here yet. Stay tuned.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .blog-page {
+    padding: 140px 0 60px;
+    min-height: 100vh;
+  }
+
+  .blog-header {
+    margin-bottom: 48px;
+  }
+
+  .blog-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .blog-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 480px;
+  }
+
+  .blog-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .blog-tag {
+    font-size: 0.8rem;
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: rgba(108, 92, 231, 0.08);
+    border: 1px solid rgba(108, 92, 231, 0.15);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 100px 20px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+</style>
