@@ -23,7 +23,7 @@ const posts = (await getCollection('blog'))
         <h1 class="hero-title">
           <span class="hero-greeting">Hello, I'm</span>
           <span class="hero-name">Rajgopal</span>
-          <span class="hero-tagline">Building the <span class="gradient-text">future</span> with code</span>
+          <span class="hero-tagline"></span>
         </h1>
         <p class="hero-desc">
 	I build software, chase ideas, and enjoy solving interesting problems. This blog is a collection of projects, lessons, and thoughts from along the way.
@@ -81,32 +81,29 @@ const posts = (await getCollection('blog'))
         <div class="section-line" />
       </div>
       <div class="focus-grid">
-        <div class="focus-card" style="--hue: 260">
+        <div class="focus-card" style="--hue: 38">
           <div class="focus-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 8V4H8"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M6 14h12"/><path d="M6 18h8"/><path d="M6 22h12"/>
             </svg>
           </div>
           <h3>Hermes Agent</h3>
-          <p>Using Hermes to automate everyday life — from scheduling to decisions.</p>
         </div>
-        <div class="focus-card" style="--hue: 160">
+        <div class="focus-card" style="--hue: 210">
           <div class="focus-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2a10 10 0 1 0 10 10h-10V2Z"/><path d="M22 12A10 10 0 0 0 12 2v10h10Z"/><circle cx="12" cy="12" r="3"/>
             </svg>
           </div>
           <h3>Local GenAI</h3>
-          <p>Privacy-first AI. My data stays on my hardware — no clouds, no compromises.</p>
         </div>
-        <div class="focus-card" style="--hue: 30">
+        <div class="focus-card" style="--hue: 24">
           <div class="focus-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/>
             </svg>
           </div>
-          <h3>Self Hosted</h3>
-          <p>A home server running services for personal use — and a few I've opened up to the world.</p>
+          <h3>Self Hosting</h3>
         </div>
       </div>
     </div>
@@ -186,28 +183,12 @@ const posts = (await getCollection('blog'))
     font-weight: 900;
     line-height: 1.15;
     letter-spacing: -0.04em;
-    padding-bottom: 8px;
+    padding-bottom: 4px;
     background: var(--gradient-1);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin-bottom: 8px;
-  }
-
-  .hero-tagline {
-    display: block;
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .gradient-text {
-    background: var(--gradient-3);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    background-size: 200% 200%;
-    animation: gradient-shift 4s ease infinite;
+    margin-bottom: 0;
   }
 
   @keyframes gradient-shift {
@@ -250,13 +231,25 @@ const posts = (await getCollection('blog'))
   .btn-primary {
     background: var(--gradient-1);
     color: white;
-    box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+    box-shadow: 0 4px 20px rgba(212, 156, 61, 0.25);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .btn-primary {
+      box-shadow: 0 4px 20px rgba(184, 134, 45, 0.2);
+    }
   }
 
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(108, 92, 231, 0.4);
+    box-shadow: 0 8px 30px rgba(212, 156, 61, 0.35);
     color: white;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .btn-primary:hover {
+      box-shadow: 0 8px 30px rgba(184, 134, 45, 0.3);
+    }
   }
 
   .btn-secondary {
@@ -268,8 +261,14 @@ const posts = (await getCollection('blog'))
   .btn-secondary:hover {
     border-color: var(--accent);
     color: var(--accent);
-    background: rgba(108, 92, 231, 0.05);
+    background: rgba(212, 156, 61, 0.05);
     transform: translateY(-2px);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .btn-secondary:hover {
+      background: rgba(184, 134, 45, 0.05);
+    }
   }
 
   /* Hero Blog */
@@ -329,7 +328,13 @@ const posts = (await getCollection('blog'))
   .hero-blog-item:hover {
     border-color: var(--accent-glow);
     transform: translateX(4px);
-    background: rgba(108, 92, 231, 0.06);
+    background: rgba(212, 156, 61, 0.06);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .hero-blog-item:hover {
+      background: rgba(184, 134, 45, 0.06);
+    }
   }
 
   .hero-blog-dot {
@@ -343,8 +348,8 @@ const posts = (await getCollection('blog'))
   }
 
   @keyframes pulse-dot {
-    0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--accent-glow); }
-    50% { opacity: 0.4; box-shadow: none; }
+    0%, 100% { opacity: 0.6; box-shadow: 0 0 8px var(--accent-glow); }
+    50% { opacity: 0.15; box-shadow: none; }
   }
 
   .hero-blog-item-content {
@@ -480,14 +485,6 @@ const posts = (await getCollection('blog'))
   .focus-card h3 {
     font-size: 1.15rem;
     font-weight: 700;
-    margin-bottom: 10px;
-  }
-
-  .focus-card p {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 20px;
   }
 
   /* Blog Grid */
@@ -510,12 +507,12 @@ const posts = (await getCollection('blog'))
   }
 
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes card-in {
-    from { opacity: 0; transform: translateY(30px); }
+    from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -551,5 +548,3 @@ const posts = (await getCollection('blog'))
     }
   }
 </style>
-
-
