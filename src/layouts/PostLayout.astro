@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro'
 import Nav from '../components/Nav.astro'
 import Footer from '../components/Footer.astro'
+import Giscus from '../components/Giscus.astro'
 import type { CollectionEntry } from 'astro:content'
 
 export interface Props {
@@ -13,7 +14,7 @@ const { Content } = await post.render()
 const { title, description, pubDate, tags } = post.data
 ---
 
-<BaseLayout title={`${title} | Rajgopal's Blog`} description={description}>
+<BaseLayout title={`${title} | Rajgopal's Blog`} description={description} ogTitle={title}>
   <Nav />
   <article class="post-page">
     <div class="container">
@@ -40,6 +41,7 @@ const { title, description, pubDate, tags } = post.data
       <div class="post-content">
         <Content />
       </div>
+      <Giscus />
     </div>
   </article>
   <Footer />

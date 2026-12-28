@@ -1,0 +1,4 @@
+{
+  "origins": ["https://rajgopalv.github.io", "https://rajgopalv.com"],
+  "originsRegex": ["http://localhost:[0-9]+", "http://127.0.0.1:[0-9]+"]
+}
