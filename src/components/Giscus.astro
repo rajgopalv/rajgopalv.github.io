@@ -1,10 +1,11 @@
 ---
 // Comments widget backed by GitHub Discussions (giscus).
 //
-// mapping="og:title" + strict: the discussion term is the post's og:title,
-// which is identical on rajgopalv.github.io and rajgopalv.com, so both
-// domains share one thread per post. If you change a post's title later,
-// old comments stay attached to the old title's discussion.
+// mapping="pathname" + strict: the discussion term is the page path, which is
+// identical on rajgopalv.github.io and rajgopalv.com, so both domains share one
+// thread per post — and renaming a post later is safe (the path is the stable
+// key; only changing a post's URL would orphan its thread). Strict mode matches
+// via a sha1 digest tag giscus writes into the discussion body.
 //
 // Comment data lives in this repo's Discussions (General category).
 ---
@@ -16,7 +17,7 @@
     data-repo-id="MDEwOlJlcG9zaXRvcnk0NDQwMTEzMQ=="
     data-category="General"
     data-category-id="DIC_kwDOAqWB684DOiVd"
-    data-mapping="og:title"
+    data-mapping="pathname"
     data-strict="1"
     data-reactions-enabled="1"
     data-input-position="top"
